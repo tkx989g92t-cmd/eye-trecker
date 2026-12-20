@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Eye Tracking — внимание на страницах",
+  "version": "2.3.0",
+  "description": "Экспериментальное локальное отслеживание направления взгляда на открытой странице.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Открыть Eye Tracking"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "models/*",
+        "mediapipe/*",
+        "mediapipe/wasm/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

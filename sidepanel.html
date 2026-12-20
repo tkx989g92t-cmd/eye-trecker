@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Eye Tracking</h1>
+    <p>Экспериментальное приблизительное отслеживание направления взгляда. Не для медицинских выводов.</p>
+
+    <video id="video" playsinline muted></video>
+
+    <div class="status">
+      <div id="status">Ожидание</div>
+      <div id="face" class="muted">Лицо не найдено</div>
+    </div>
+
+    <p id="hint">Нажми «Включить камеру». Разреши доступ к камере (Camo Camera или веб-камера).</p>
+
+    <div class="buttons">
+      <button id="start">Включить камеру</button>
+      <button id="stop" class="stop">Стоп</button>
+      <button id="calibrate" class="secondary">Калибровка 9 точек</button>
+      <button id="export" class="secondary">Экспорт JSON</button>
+    </div>
+
+    <button id="nextPoint" class="secondary" hidden>Следующая точка</button>
+
+    <div id="calibration" hidden>1/9</div>
+
+    <h2>Элементы, на которые смотрели</h2>
+    <ul id="summary">Пока нет данных.</ul>
+
+    <small>Держи боковую панель открытой. Камера работает только локально, данные никуда не отправляются.</small>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

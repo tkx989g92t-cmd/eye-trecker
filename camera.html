@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Eye Tracking</h1>
+      <p class="subtitle">Экспериментальное приблизительное отслеживание направления взгляда. Не для медицинских выводов.</p>
+    </header>
+
+    <div class="layout">
+      <section class="video-section">
+        <video id="video" playsinline muted></video>
+
+        <div class="status">
+          <div id="status">Ожидание</div>
+          <div id="face" class="muted">Лицо не найдено</div>
+        </div>
+
+        <p id="hint">Нажми «Включить камеру» и разреши доступ, когда браузер спросит.</p>
+
+        <div class="buttons">
+          <button id="start">Включить камеру</button>
+          <button id="stop" class="stop">Стоп</button>
+          <button id="calibrate" class="secondary">Калибровка 9 точек</button>
+          <button id="export" class="secondary">Экспорт JSON</button>
+        </div>
+
+        <button id="nextPoint" class="secondary full" hidden>Следующая точка</button>
+      </section>
+
+      <section class="side">
+        <h2>Элементы, на которые смотрели</h2>
+        <ul id="summary">Пока нет данных.</ul>
+        <small>
+          Держи эту вкладку открытой во время работы.
+          Камера работает только локально, данные никуда не отправляются.
+          Точка появляется на обычных страницах (http/https).
+        </small>
+      </section>
+    </div>
+
+    <div id="calibration" hidden>1/9</div>
+  </main>
+
+  <script type="module" src="camera.js"></script>
+</body>
+</html>
